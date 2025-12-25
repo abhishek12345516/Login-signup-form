@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Signup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: url("10_Login_SignUp.png") no-repeat center center/cover;
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+}
+
+.form-container{
+    width:420px;
+    background: rgba(0,0,0,0.88);
+    padding:30px;
+    margin-right:60px;
+    border-radius:15px;
+    box-shadow:0 0 25px #00eaff;
+}
+
+.form-container h1{color:#00eaff;margin-bottom:8px;}
+.form-container p{color:#bbb;margin-bottom:25px;}
+
+.input-box{margin-bottom:15px;}
+
+.input-box input,
+.input-box textarea{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    background:#111;
+    color:#00eaff;
+    border:1px solid #00eaff;
+    resize:none;
+}
+
+.error{color:#ff4d4d;font-size:14px;}
+
+.btn{
+    width:100%;
+    padding:12px;
+    background:#00eaff;
+    color:#000;
+    font-weight:bold;
+    border:none;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-container">
+<h1>Create Account</h1>
+<p>Join our cyber world</p>
+
+<form name="signupForm" onsubmit="return validateSignup()">
+
+<div class="input-box">
+<input type="text" name="name" placeholder="Full Name">
+<div class="error" id="nameErr"></div>
+</div>
+
+<div class="input-box">
+<input type="email" name="email" placeholder="Email Address">
+<div class="error" id="emailErr"></div>
+</div>
+
+<div class="input-box">
+<input type="text" name="phone" placeholder="Phone Number">
+<div class="error" id="phoneErr"></div>
+</div>
+
+<!-- ✅ Address Added -->
+<div class="input-box">
+<textarea name="address" rows="3" placeholder="Address"></textarea>
+<div class="error" id="addressErr"></div>
+</div>
+
+<div class="input-box">
+<input type="password" name="password" placeholder="Password">
+<div class="error" id="passErr"></div>
+</div>
+
+<div class="input-box">
+<input type="password" name="cpassword" placeholder="Confirm Password">
+<div class="error" id="cpassErr"></div>
+</div>
+
+<button class="btn">Signup</button>
+</form>
+</div>
+
+<script>
+function validateSignup(){
+    let name = signupForm.name.value.trim();
+    let email = signupForm.email.value.trim();
+    let phone = signupForm.phone.value.trim();
+    let address = signupForm.address.value.trim();
+    let pass = signupForm.password.value;
+    let cpass = signupForm.cpassword.value;
+
+    nameErr.innerHTML=emailErr.innerHTML=phoneErr.innerHTML=
+    addressErr.innerHTML=passErr.innerHTML=cpassErr.innerHTML="";
+
+    if(name.length<3){nameErr.innerHTML="Minimum 3 characters";return false;}
+    if(!/^\S+@\S+\.\S+$/.test(email)){emailErr.innerHTML="Invalid email";return false;}
+    if(phone.length!=10 || isNaN(phone)){phoneErr.innerHTML="10 digit phone";return false;}
+    if(address.length<5){addressErr.innerHTML="Enter full address";return false;}
+    if(pass.length<6){passErr.innerHTML="Min 6 chars";return false;}
+    if(pass!==cpass){cpassErr.innerHTML="Password not match";return false;}
+
+    let userData={
+        name:name,
+        email:email,
+        phone:phone,
+        address:address,
+        password:pass
+    };
+
+    localStorage.setItem("userData",JSON.stringify(userData));
+
+    alert("Signup Successful");
+    window.location.href="index.html";
+    return false;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: url("10_Login_SignUp.png") no-repeat center center/cover;
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+}
+
+.dashboard{
+    width:420px;
+    background: rgba(0,0,0,0.88);
+    padding:30px;
+    margin-right:60px;
+    border-radius:15px;
+    box-shadow:0 0 25px #00eaff;
+    color:#00eaff;
+}
+
+.info{
+    margin-bottom:15px;
+    padding:12px;
+    border:1px solid #00eaff;
+    border-radius:8px;
+    background:#111;
+}
+
+.btn{
+    width:100%;
+    padding:12px;
+    background:#00eaff;
+    color:#000;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+<h1>Welcome 👋</h1>
+
+<div class="info">Name: <b id="name"></b></div>
+<div class="info">Email: <b id="email"></b></div>
+<div class="info">Phone: <b id="phone"></b></div>
+<div class="info">Address: <b id="address"></b></div>
+
+
+<button class="btn" onclick="logout()">Logout</button>
+</div>
+
+<script>
+if(localStorage.getItem("isLoggedIn") !== "true"){
+    window.location.href = "index.html";
+}
+
+let user = JSON.parse(localStorage.getItem("userData"));
+
+document.getElementById("name").innerText = user.name;
+document.getElementById("email").innerText = user.email;
+document.getElementById("phone").innerText = user.phone;
+document.getElementById("address").innerText = user.address;
+
+
+function logout(){
+    localStorage.removeItem("isLoggedIn");
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
